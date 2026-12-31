@@ -1,0 +1,10 @@
+{
+  "width": 976,
+  "height": 876,
+  "xMin": -3900.0,
+  "zMin": -3500.0,
+  "cellSize": 8.0,
+  "elevMin": -3343.0,
+  "elevMax": 1145.0,
+  "elevScale": 0.06848249027237355
+}

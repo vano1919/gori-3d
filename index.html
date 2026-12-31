@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>გორის ველოთავგადასავალი — 1:1 3D გორი</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay">
+    <div class="loading-card">
+      <div class="loading-spinner"></div>
+      <h1>გორი 3D</h1>
+      <p id="loading-status">რელიეფისა და რუკის ჩატვირთვა…</p>
+      <div class="progress-bar"><div id="loading-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- Splash Intro Screen (skipped when ?at= is provided) -->
+  <div id="splash-overlay" class="hidden">
+    <div class="splash-border"></div>
+    <div class="splash-content">
+      <h1>გორის<br />ველოთავგადასავალი</h1>
+      <p>მთელი გორი 1:1 მასშტაბში — 10,087 შენობა, ციხე, სტალინის გამზირი და მტკვარ-ლიახვი. აირჩიე, საიდან დავიწყოთ:</p>
+      <div class="splash-buttons">
+        <button id="splash-fly" class="splash-btn splash-primary">ქალაქს ზემოდან შევხედოთ</button>
+        <button id="splash-bike" class="splash-btn splash-secondary">პირდაპირ ქუჩაში</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top HUD: Blue Georgian Street Sign + controls -->
+  <header id="hud-top">
+    <div id="street-sign" class="street-sign">
+      <div class="street-main" id="street-name">სტალინის გამზირი</div>
+      <div class="street-sub">გორი · შიდა ქართლი</div>
+    </div>
+
+    <div class="search-wrap">
+      <input id="search-input" type="search" placeholder="ძებნა: ქუჩა ან ადგილი…" autocomplete="off" />
+      <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="hud-actions">
+      <div class="places-wrap">
+        <button id="btn-places" class="hud-btn" title="10 მთავარი ადგილი">📍 ადგილები</button>
+        <div id="places-menu" class="places-menu hidden"></div>
+      </div>
+      <button id="btn-mode" class="hud-btn" title="ველოსიპედი / გადაფრენა (F)">🚲 ველო</button>
+      <button id="btn-day" class="hud-btn" title="დღე / ღამე (N)">☀️ დღე</button>
+      <button id="btn-sound" class="hud-btn" title="ხმა">🔇 ხმა</button>
+      <button id="btn-credits" class="hud-btn" title="მადლობა და წყაროები">ℹ️ წყაროები</button>
+    </div>
+  </header>
+
+  <!-- Discovery toast badge -->
+  <div id="discovery-toast" class="discovery-toast hidden">
+    <div class="disc-icon">◆</div>
+    <div>
+      <div class="disc-kicker">ნაპოვნია</div>
+      <div class="disc-title" id="disc-title">სტალინის გამზირი</div>
+      <div class="disc-count" id="disc-count">1 / 10</div>
+    </div>
+  </div>
+
+  <!-- Bottom-left: telemetry -->
+  <aside id="hud-stats">
+    <div class="speed-big"><span id="stat-speed">0</span> <small>კმ/სთ</small></div>
+    <div class="stat-meta"><span id="stat-elev">–</span> მ · <span id="stat-coord">–</span></div>
+    <div class="perf-row"><span id="stat-perf">FPS – | DC – | Tri –</span></div>
+  </aside>
+
+  <!-- Bottom-right: Circular minimap -->
+  <div id="minimap-wrap">
+    <canvas id="minimap" width="168" height="168"></canvas>
+    <div id="minimap-hint">W/S · A/D · B ზარი · F ფრენა</div>
+  </div>
+
+  <!-- Touch controls -->
+  <div id="touch-controls">
+    <div class="touch-group touch-left">
+      <button data-ctrl="left" class="touch-btn">◀</button>
+      <button data-ctrl="right" class="touch-btn">▶</button>
+    </div>
+    <div class="touch-group touch-right">
+      <button data-ctrl="brake" class="touch-btn touch-sm">▼</button>
+      <button data-ctrl="pedal" class="touch-btn touch-lg">▲</button>
+    </div>
+  </div>
+
+  <!-- Credits Modal -->
+  <div id="credits-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="credits-title">მადლობა და წყაროები</h2>
+        <button id="credits-close" class="hud-btn">✕</button>
+      </div>
+      <div id="credits-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

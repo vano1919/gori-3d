@@ -1,0 +1,98 @@
+{
+  "project": "გორი 3D (Gori 3D — Georgia 3D Digitization)",
+  "version": "1",
+  "sources": [
+    {
+      "name": "Overture Maps Foundation",
+      "author": "Overture Maps Foundation & OpenStreetMap contributors",
+      "url": "https://overturemaps.org/",
+      "license": "ODbL / CDLA-Permissive-2.0",
+      "changes": "Downloaded building, building_part, segment, connector, land, land_use, land_cover, water, infrastructure, place for Gori bbox; clipped to outline; converted to local metric 200m tiles.",
+      "version": "2026-12-16.0"
+    },
+    {
+      "name": "Terrain Tiles (AWS Open Data — Terrarium)",
+      "author": "Tilezen / Mapzen / SRTM / GMTED / NED / ETOPO1 contributors",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Open Data / Public Domain (attribution varies by region)",
+      "changes": "Downloaded z=14 Terrarium PNG tiles over Gori + 500m margin; decoded heightfield and resampled to quantized metric terrain.bin."
+    },
+    {
+      "name": "Three.js r188 (0.188.0) + GLTFLoader",
+      "author": "Three.js authors",
+      "url": "https://threejs.org/",
+      "license": "MIT",
+      "changes": "Bundled locally under site/lib/three/ (three.module.js, three.core.js, GLTFLoader.js, BufferGeometryUtils.js, SkeletonUtils.js) for zero runtime external requests."
+    },
+    {
+      "name": "Blender 5.2.3 LTS",
+      "author": "Blender Foundation",
+      "url": "https://www.blender.org/",
+      "license": "GPL-2.0-or-later",
+      "changes": "Used headless (tools/blender/build_landmarks.py) to generate and WebP-compress 8 merged hero landmark GLB models from local Poly Haven CC0 textures and Overture/OSM footprints."
+    },
+    {
+      "name": "OpenStreetMap (Overpass API enrichment)",
+      "author": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/",
+      "license": "ODbL 1.0",
+      "changes": "Queried building:levels, building:colour, building:material, roof:shape, historic/amenity tags, traffic_signals, street_lamp, and railway lines for Gori bbox."
+    },
+    {
+      "name": "EOX Sentinel-2 Cloudless 2024",
+      "author": "EOX IT Services GmbH & European Commission (Copernicus Sentinel data)",
+      "url": "https://s2maps.eu/",
+      "license": "CC BY 4.0",
+      "changes": "Downloaded z=14 tiles over Gori terrain extent and resampled to 2048x2048 gori_sat.jpg draped onto the metric heightfield."
+    },
+    {
+      "name": "Poly Haven PBR: Castle Wall Slates",
+      "author": "Rob Tuytel",
+      "url": "https://polyhaven.com/a/castle_wall_slates",
+      "license": "CC0 1.0",
+      "changes": "Downloaded 1k Diffuse/nor_gl/Rough for Gori slot 'fortress_stone', resized to 512x512 JPEG."
+    },
+    {
+      "name": "Poly Haven PBR: Red Brick",
+      "author": "Rob Tuytel",
+      "url": "https://polyhaven.com/a/red_brick",
+      "license": "CC0 1.0",
+      "changes": "Downloaded 1k Diffuse/nor_gl/Rough for Gori slot 'brick', resized to 512x512 JPEG."
+    },
+    {
+      "name": "Poly Haven PBR: Painted Plaster Wall",
+      "author": "Amal Kumar",
+      "url": "https://polyhaven.com/a/painted_plaster_wall",
+      "license": "CC0 1.0",
+      "changes": "Downloaded 1k Diffuse/nor_gl/Rough for Gori slot 'plaster', resized to 512x512 JPEG."
+    },
+    {
+      "name": "Poly Haven PBR: Concrete Wall 001",
+      "author": "Dimitrios Savva, Rico Cilliers",
+      "url": "https://polyhaven.com/a/concrete_wall_001",
+      "license": "CC0 1.0",
+      "changes": "Downloaded 1k Diffuse/nor_gl/Rough for Gori slot 'concrete', resized to 512x512 JPEG."
+    },
+    {
+      "name": "Poly Haven PBR: Clay Roof Tiles 02",
+      "author": "Amal Kumar",
+      "url": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "license": "CC0 1.0",
+      "changes": "Downloaded 1k Diffuse/nor_gl/Rough for Gori slot 'roof_tile', resized to 512x512 JPEG."
+    },
+    {
+      "name": "Poly Haven PBR: Asphalt 02",
+      "author": "Rob Tuytel",
+      "url": "https://polyhaven.com/a/asphalt_02",
+      "license": "CC0 1.0",
+      "changes": "Downloaded 1k Diffuse/nor_gl/Rough for Gori slot 'asphalt', resized to 512x512 JPEG."
+    },
+    {
+      "name": "Poly Haven PBR: Concrete Pavers",
+      "author": "Amal Kumar",
+      "url": "https://polyhaven.com/a/concrete_pavers",
+      "license": "CC0 1.0",
+      "changes": "Downloaded 1k Diffuse/nor_gl/Rough for Gori slot 'paver', resized to 512x512 JPEG."
+    }
+  ]
+}
